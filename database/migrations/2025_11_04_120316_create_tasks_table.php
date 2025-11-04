@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
+            
+            $table->string('title');
+            $table->string('descritption');
+            $table->text('long_descritption')->nullable();
+            $table->boolean('completed')->default(false);
+
             $table->timestamps();
         });
     }
